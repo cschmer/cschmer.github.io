@@ -98,6 +98,12 @@
     <section id="research" aria-labelledby="research-h">
       <h2 id="research-h" class="section-label">Research</h2>
       <article class="paper">
+        <h3 class="paper__title">Charting the Close: What CNNs Learn from Overnight Returns</h3>
+        <p class="paper__meta">Working Paper</p>
+        <p class="paper__abstract">Convolutional networks trained on price-chart images forecast overnight stock returns with striking accuracy: from 2001 to 2025, a rolling out-of-sample decile spread earns 131 basis points a night (six-factor t = 48.5). Most of it is microstructure. Valued at the closing midquote, the spread falls to 41 basis points; close to close, to 3; paying the closing spread, it loses 93. The network&rsquo;s top decile closes at the bid and its bottom decile at the ask: it has learned to read where the last trade printed inside the quote. Retraining on midquote labels raises the bounce-free return, and among the largest stocks an executable spread survives&mdash;7.2 basis points a night (t = 10.4) over 2004&ndash;2025&mdash;until square-root price impact erases it at books of one to four million dollars per leg.</p>
+        <p class="paper__links"><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7755459" target="_blank" rel="noopener">SSRN</a></p>
+      </article>
+      <article class="paper">
         <h3 class="paper__title">A Century of Meme Stocks and the Price of Coordination</h3>
         <p class="paper__meta">Working Paper</p>
         <p class="paper__abstract">&ldquo;Meme stocks&rdquo; are known by their social-media chatter, impossible to identify before the internet age. I instead learn &ldquo;memeness&rdquo; from a meme-stock index fund&rsquo;s holdings using market data alone, so stocks can be scored back to 1926. Memeness identifies coordinated retail mispricing: prices displaced by crowds that congregate faster and more cheaply as coordination technology improves. The displacement corrects at a weekly horizon: a value-weighted five-factor-plus-momentum alpha near 10%/year (t &asymp; 7), earned in two weeks and reversed within a month. It persists because arbitraging it means bearing crash risk that realizes on the crowd&rsquo;s timetable. Both the mispricing and its crash content emerge in force after 2000, exactly when coordination costs collapse; sampled weekly, the correction alpha holds out of sample in 2023&ndash;2025.</p>
@@ -114,6 +120,21 @@
     <section id="data" aria-labelledby="data-h">
       <h2 id="data-h" class="section-label">Data</h2>
       <p>Public datasets from my research, browsable online and downloadable as CSV.</p>
+
+      <article class="paper">
+        <h3 class="paper__title"><a href="data/charting-the-close/">Charting the Close: Overnight Decile Returns, 2001&ndash;2025</a></h3>
+        <p class="paper__meta">Companion data &middot; &ldquo;Charting the Close: What CNNs Learn from Overnight Returns&rdquo;</p>
+        <p class="paper__abstract">Nightly returns to decile portfolios sorted on a CNN&rsquo;s
+          chart-image forecast of the overnight return, valued at closing trade prices, the
+          closing midquote, close to close, and at executable bid and ask. Both samples and
+          weightings, rolling out-of-sample 2001&ndash;2025; the closing-quote profile of every
+          decile; subsample decompositions; midquote-label retrains; trading-cost and price-impact
+          tables; and a live-trading summary. No stock-level data are redistributed.</p>
+        <p class="paper__links">
+          <a href="data/charting-the-close/">Explore the series</a> &middot;
+          <a href="data/charting-the-close/methodology.html">Methodology &amp; downloads</a>
+        </p>
+      </article>
 
       <article class="paper">
         <h3 class="paper__title"><a href="data/meme-stocks/">Retro Meme-Stock Lists, 1926&ndash;2025</a></h3>
@@ -186,7 +207,7 @@
   <footer class="site-footer">
     <div class="site-footer__inner">
       <span>&copy; 2026 Chad Schmerling</span>
-      <span class="muted">Last updated August 2026</span>
+      <span class="muted">Last updated December 2026</span>
     </div>
   </footer>
 </body>

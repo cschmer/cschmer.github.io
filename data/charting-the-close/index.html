@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Charting the Close (2001–2025) — Chad Schmerling</title>
+  <meta name="description" content="Interactive overnight-return data from 'Charting the Close: What CNNs Learn from Overnight Returns': CNN chart-image signal deciles under trade, midquote and executable prices, closing-quote diagnostics, midquote-label retrains, and a trading-cost calculator, 2001–2025.">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <meta name="theme-color" content="#6b1e1e">
+  <link rel="canonical" href="https://cschmer.github.io/data/charting-the-close/">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<a class="skip-link" href="#top">Skip to content</a>
+  <nav class="site-nav" aria-label="Primary">
+    <div class="site-nav__inner">
+      <a class="site-nav__brand" href="../../">Chad Schmerling</a>
+      <ul class="site-nav__links">
+        <li><a href="../../">Home</a></li>
+        <li><a href="../">Data</a></li>
+        <li><a href="methodology.html">Methodology &amp; Downloads</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="top">
+    <section aria-labelledby="explorer-h">
+      <h2 id="explorer-h" class="section-label">Data &middot; Charting the Close</h2>
+      <h1 class="data-title">What a chart-reading CNN learns about the overnight return</h1>
+      <p class="data-intro">Portfolio returns behind <em>Charting the Close: What CNNs Learn
+        from Overnight Returns</em>. A convolutional network reads each stock&rsquo;s 10-day
+        price chart and predicts whether its overnight return, close to next open, will be
+        above the median. Sorting stocks into deciles on that score each day and holding the
+        top-minus-bottom spread for one night earns
+        <strong id="hero-trd">130.6&nbsp;bp</strong> a night measured with closing trade
+        prices, but <strong id="hero-mid">40.9&nbsp;bp</strong> from the closing midquote,
+        <strong id="hero-cc">3.4&nbsp;bp</strong> close to close, and
+        <strong id="hero-exec">&minus;93.1&nbsp;bp</strong> once you buy at the ask and sell
+        at the bid. Most of the measured spread is where the last trade printed inside the
+        closing quote. Rolling out-of-sample, 2001 to 2025.
+        See <a href="methodology.html">protocol, return definitions, and CSV downloads</a>.</p>
+
+      <div class="data-controls sans" role="group" aria-label="Sample and weighting">
+        <fieldset class="ctl ctl--seg">
+          <legend class="ctl__label">Sample</legend>
+          <div class="ts-checks">
+            <label><input type="radio" name="sample" value="all" checked> All stocks</label>
+            <label><input type="radio" name="sample" value="top30"> Size top 30%</label>
+          </div>
+        </fieldset>
+        <fieldset class="ctl ctl--seg">
+          <legend class="ctl__label">Weighting</legend>
+          <div class="ts-checks">
+            <label><input type="radio" name="weight" value="ew" checked> Equal</label>
+            <label><input type="radio" name="weight" value="vw"> Value</label>
+          </div>
+        </fieldset>
+      </div>
+      <p class="data-meta sans muted">Sample and weighting drive every chart below except the
+        closing-quote profile and the cost calculator, which the paper reports for one
+        configuration each. Size top 30% = stocks above the 70th percentile of market cap that
+        day, with deciles formed within that group.</p>
+    </section>
+
+    <section aria-labelledby="ladder-h">
+      <h2 id="ladder-h" class="section-label">One signal, five prices</h2>
+      <p>The same D10&minus;D1 portfolio, valued five ways. Each bar is the mean nightly
+        return; hover for the t-statistic and six-factor alpha. The gap between the first two
+        bars is the closing bid&ndash;ask bounce; the gap to the last two is what it costs to
+        cross the spread.</p>
+      <div id="ladder" class="ts-chart"><p class="muted">Loading&hellip;</p></div>
+      <p id="ladder-note" class="data-finenote sans"></p>
+    </section>
+
+    <section aria-labelledby="cum-h">
+      <h2 id="cum-h" class="section-label">Cumulative D10&minus;D1 return</h2>
+      <p>Daily long&ndash;short returns summed from January 2001, the paper&rsquo;s convention
+        for these figures (compounding a 1%-a-night strategy is not informative). Toggle return
+        measures to compare.</p>
+      <div class="data-controls sans ts-legend" role="group" aria-label="Return measures shown">
+        <fieldset class="ctl ctl--seg">
+          <legend class="ctl__label">Return measure</legend>
+          <div id="cum-measures" class="ts-checks"></div>
+        </fieldset>
+      </div>
+      <div id="cum-chart" class="ts-chart"><p class="muted">Loading&hellip;</p></div>
+      <details class="feature-details">
+        <summary>Show as table (year-end values)</summary>
+        <div id="cum-table" class="table-scroll"></div>
+      </details>
+      <p class="data-finenote sans muted">Gross of costs except the two executable measures,
+        which pay the closing spread on entry. The long leg alone at the ask is not net of the
+        T-bill rate.</p>
+    </section>
+
+    <section aria-labelledby="dec-h">
+      <h2 id="dec-h" class="section-label">Across the ten deciles</h2>
+      <p>Mean nightly return of each score decile, D1 (network most bearish) to D10 (most
+        bullish). The profile is steepest with trade prices, flattens from the midquote, and all
+        but disappears close to close.</p>
+      <div class="data-controls sans" role="group" aria-label="Decile return measure">
+        <fieldset class="ctl ctl--seg">
+          <legend class="ctl__label">Return measure</legend>
+          <div class="ts-checks">
+            <label><input type="radio" name="dm" value="on_trd" checked> Close&rarr;open, trade</label>
+            <label><input type="radio" name="dm" value="on_mid"> Close&rarr;open, midquote</label>
+            <label><input type="radio" name="dm" value="cc_mid"> Close&rarr;close, midquote</label>
+            <label><input type="radio" name="dm" value="all"> All three</label>
+          </div>
+        </fieldset>
+      </div>
+      <div id="dec-chart" class="ts-chart"><p class="muted">Loading&hellip;</p></div>
+
+      <h3 class="ctc-subhead">Where the close printed</h3>
+      <p>Why the trade-price spread is so large: the network&rsquo;s top decile mostly closed
+        at the bid and its bottom decile at the ask, so the next open looks like a jump up
+        (or down) even if the midquote never moved. All stocks, equal weight, pooled over
+        2001&ndash;2025.</p>
+      <div class="data-controls sans" role="group" aria-label="Closing-quote diagnostic">
+        <fieldset class="ctl ctl--seg">
+          <legend class="ctl__label">Diagnostic</legend>
+          <div class="ts-checks">
+            <label><input type="radio" name="pm" value="side" checked> Close at bid vs. ask</label>
+            <label><input type="radio" name="pm" value="bounce"> Close relative to mid</label>
+            <label><input type="radio" name="pm" value="spread"> Closing spread</label>
+            <label><input type="radio" name="pm" value="split"> Overnight vs. next day</label>
+          </div>
+        </fieldset>
+      </div>
+      <div id="prof-chart" class="ts-chart"><p class="muted">Loading&hellip;</p></div>
+      <p id="prof-note" class="data-finenote sans muted"></p>
+    </section>
+
+    <section aria-labelledby="year-h">
+      <h2 id="year-h" class="section-label">Year by year</h2>
+      <p>Mean nightly D10&minus;D1 by calendar year, all stocks, equal weight, as published in
+        <code>yearly_long_short_all_ew.csv</code>.</p>
+      <div id="year-chart" class="ts-chart"><p class="muted">Loading&hellip;</p></div>
+      <p id="year-note" class="data-finenote sans"></p>
+      <details class="feature-details">
+        <summary>Show as table</summary>
+        <div id="year-table" class="table-scroll"></div>
+      </details>
+    </section>
+
+    <section aria-labelledby="decomp-h">
+      <h2 id="decomp-h" class="section-label">Small, cheap, and wide-spread stocks</h2>
+      <p>The same sort run inside subsamples. The bounce is concentrated where spreads are
+        widest: the smallest 30% of stocks, where the trade-price spread is largest and the
+        close-to-close spread is negative. Cells are shaded by sign and size; hover for the
+        t-statistic.</p>
+      <div class="data-controls sans" role="group" aria-label="Decomposition statistic">
+        <fieldset class="ctl ctl--seg">
+          <legend class="ctl__label">Statistic</legend>
+          <div class="ts-checks">
+            <label><input type="radio" name="ds" value="LS_bp" checked> D10&minus;D1 (bp)</label>
+            <label><input type="radio" name="ds" value="D10_bp"> D10 (bp)</label>
+            <label><input type="radio" name="ds" value="D1_bp"> D1 (bp)</label>
+            <label><input type="radio" name="ds" value="rank_ic"> Rank IC</label>
+          </div>
+        </fieldset>
+      </div>
+      <div id="decomp-wrap" class="table-scroll"><p class="muted">Loading&hellip;</p></div>
+      <p id="decomp-detail" class="data-finenote sans"></p>
+      <p class="data-finenote sans muted">All rows are equal-weighted, rolling 2001&ndash;2025.
+        Next-day open&rarr;close and close-vs-mid are diagnostics, not tradable returns.</p>
+    </section>
+
+    <section aria-labelledby="fixed-h">
+      <h2 id="fixed-h" class="section-label">Retraining on the midquote</h2>
+      <p>If the bounce is the problem, train on a label without it. On a fixed split (train
+        1993&ndash;2015, early-stop 2016&ndash;2019, test 2020&ndash;2025), the same network is
+        refit on three labels: the trade-price overnight return, the midquote overnight
+        return, and the midquote close-to-close return. Pick the return the portfolio is
+        judged on.</p>
+      <div class="data-controls sans" role="group" aria-label="Fixed-split return measure">
+        <fieldset class="ctl ctl--seg">
+          <legend class="ctl__label">Evaluated on</legend>
+          <div class="ts-checks">
+            <label><input type="radio" name="fm" value="on_trd"> Trade</label>
+            <label><input type="radio" name="fm" value="on_mid" checked> Midquote</label>
+            <label><input type="radio" name="fm" value="cc_mid"> Close&rarr;close</label>
+            <label><input type="radio" name="fm" value="exec"> Executable</label>
+            <label><input type="radio" name="fm" value="ccexec"> Executable C&rarr;C</label>
+          </div>
+        </fieldset>
+      </div>
+      <div id="fixed-chart" class="ts-chart"><p class="muted">Loading&hellip;</p></div>
+      <div id="fixed-table" class="table-scroll"></div>
+      <p class="data-finenote sans muted">Newey&ndash;West t-statistics. The shaded span is the
+        early-stopping window, seen during training; only 2020&ndash;2025 is out of sample.</p>
+    </section>
+
+    <section aria-labelledby="cost-h">
+      <h2 id="cost-h" class="section-label">Can it be traded?</h2>
+      <p>The paper&rsquo;s cost analysis uses the largest 30% of stocks, value weighted, where
+        closing spreads are tightest. The executable return already pays the closing spread;
+        square-root price impact then grows with the book. Slide the book size per leg.</p>
+      <div class="data-controls sans" role="group" aria-label="Cost assumptions">
+        <fieldset class="ctl ctl--seg">
+          <legend class="ctl__label">Evaluation</legend>
+          <select id="cost-ev" aria-label="Evaluation window"></select>
+        </fieldset>
+        <fieldset class="ctl ctl--seg">
+          <legend class="ctl__label">Impact coefficient Y</legend>
+          <div class="ts-checks">
+            <label><input type="radio" name="cy" value="0.5"> 0.5</label>
+            <label><input type="radio" name="cy" value="1" checked> 1</label>
+          </div>
+        </fieldset>
+        <fieldset class="ctl ctl--seg ctc-book">
+          <legend class="ctl__label">Book per leg: <span id="cost-book-label">$1M</span></legend>
+          <input id="cost-book" class="period-slider ctc-slider" type="range" min="0" max="8" step="1" value="0" aria-label="Book size per leg">
+        </fieldset>
+      </div>
+      <div id="cost-tiles" class="ctc-tiles sans"></div>
+      <div id="cost-chart" class="ts-chart"><p class="muted">Loading&hellip;</p></div>
+      <p id="cost-note" class="data-finenote sans"></p>
+      <details class="feature-details">
+        <summary>Borrow-fee scenarios and spread detail</summary>
+        <div id="cost-detail" class="table-scroll"></div>
+      </details>
+      <p class="data-finenote sans muted">Square-root impact model with coefficient Y; net
+        figures are six-factor alphas after impact, in bp per night. Break-even book is where
+        net alpha reaches zero.
+        <a href="methodology.html#conventions">All conventions</a>.</p>
+    </section>
+
+    <section aria-labelledby="robust-h">
+      <h2 id="robust-h" class="section-label">Subperiods</h2>
+      <p>Six-factor alpha of each long&ndash;short series by subperiod, in bp per night, for
+        the sample and weighting selected at the top.</p>
+      <div id="sub-wrap" class="table-scroll"><p class="muted">Loading&hellip;</p></div>
+    </section>
+
+    <section aria-labelledby="enc-h">
+      <h2 id="enc-h" class="section-label">Image encodings</h2>
+      <p>Does the picture matter? Fixed split, five seeds per encoding: the
+        Jiang&ndash;Kelly&ndash;Xiu binary OHLC chart, this paper&rsquo;s &ldquo;bright&rdquo;
+        encoding, and both stacked with returns. Mean D10&minus;D1 overnight spread across seeds,
+        and for the five-seed ensemble.</p>
+      <div id="enc-wrap" class="table-scroll"><p class="muted">Loading&hellip;</p></div>
+    </section>
+
+    <section aria-labelledby="live-h">
+      <h2 id="live-h" class="section-label">Live implementation</h2>
+      <p>Aggregate results from trading the signal in a live brokerage account, a paper
+        account, and a simulator in September and October 2026. These are a handful of nights;
+        read them as an implementation check, not an estimate.</p>
+      <div id="live-wrap" class="table-scroll"><p class="muted">Loading&hellip;</p></div>
+    </section>
+
+    <section aria-labelledby="summary-h">
+      <h2 id="summary-h" class="section-label">Summary statistics</h2>
+      <p>Every row of <code>summary_stats.csv</code>. D10 is in excess of the T-bill; D1 and
+        D10&minus;D1 are raw.</p>
+      <div class="data-controls sans" role="group" aria-label="Summary filters">
+        <fieldset class="ctl ctl--seg">
+          <legend class="ctl__label">Evaluation</legend>
+          <select id="sum-ev" aria-label="Evaluation and training label"></select>
+        </fieldset>
+        <fieldset class="ctl ctl--seg">
+          <legend class="ctl__label">Sample</legend>
+          <select id="sum-sample" aria-label="Sample"></select>
+        </fieldset>
+        <fieldset class="ctl ctl--seg">
+          <legend class="ctl__label">Weighting</legend>
+          <select id="sum-weight" aria-label="Weighting"><option value="EW">Equal</option><option value="VW">Value</option></select>
+        </fieldset>
+      </div>
+      <div id="sum-wrap" class="table-scroll"><p class="muted">Loading&hellip;</p></div>
+      <p id="sum-check" class="data-finenote sans muted"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <span>&copy; 2026 Chad Schmerling</span>
+      <span class="muted">Research output, not investment advice. Nothing here is a
+        recommendation to buy or sell any security.</span>
+    </div>
+  </footer>
+
+  <script src="app.js?v=3"></script>
+</body>
+</html>

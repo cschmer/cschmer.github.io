@@ -23,15 +23,24 @@ python3 -m http.server 8000
   - `data/trend-slope-strength/` — Trend Slope and Strength explorer (static
     JSON in `manifest.json`, `summary.json`, `ts.json`, `rolling.json`, `p/`,
     `b/`, generated; do not edit by hand)
+  - `data/charting-the-close/` — Charting the Close explorer (static JSON in
+    `manifest.json`, `series.json`, `fixed.json`, `tables.json`, generated; do
+    not edit by hand)
 - `meme_stocks_website_lists/` — original 24 CSVs + README (served as downloads)
 - `trend_slope_strength_data/` — Trend Slope and Strength CSVs + README (served
   as downloads; regenerated upstream by the LinSlope research repo's
   `gen_website_data.py` and `gen_website_index_benchmarks.py`, never edited here)
+- `charting_the_close_data/` — Charting the Close CSVs, README, and a zip of all
+  of them (served as downloads; regenerated upstream by the paper repo's
+  `scripts/gen_website_data.py`, never edited here)
 - `scripts/build_meme_stock_data.py` — regenerates `data/meme-stocks/` JSON
   from the CSVs (`python3 scripts/build_meme_stock_data.py`)
 - `scripts/build_ts_data.py` — regenerates `data/trend-slope-strength/` JSON
   from the CSVs (`python3 scripts/build_ts_data.py`); also checks the README's
   headline numbers against `summary_stats.csv` and the daily spread identity
+- `scripts/build_ctc_data.py` — regenerates `data/charting-the-close/` JSON
+  from the CSVs (`python3 scripts/build_ctc_data.py`); asserts the README's
+  reproduction checks and that decile means reconcile with the long–short series
 - `robots.txt`, `sitemap.xml` — SEO basics
 
 ## Editing content

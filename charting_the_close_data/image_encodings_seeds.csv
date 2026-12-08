@@ -1,0 +1,4 @@
+encoding,label,n_seeds,val_ls_bp_mean,val_ls_bp_sd,test_ls_bp_mean,test_ls_bp_sd,test_rank_ic_mean,ensemble_test_ls_bp,ensemble_test_ls_t
+bright,Bright (this paper),5,94.88547521,3.12874899,97.78567480,2.60194734,0.11361683,99.62396773,56.03378838
+ohlc,Binary OHLC (JKX),5,82.56565596,3.02897611,84.76115510,2.99080932,0.11091390,86.60963951,56.13477528
+"ohlc,bright,ret",OHLC + bright + return,5,96.05505186,0.77626550,98.53511909,0.97017476,0.11324005,100.05813321,54.02541983

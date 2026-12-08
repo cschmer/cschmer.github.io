@@ -631,3 +631,65 @@ code {
   .heat-cell { padding: 10px 2px; font-size: 12px; }
   .heat-sub, .heat-role { display: none; }
 }
+
+/* ---------- Charting the Close explorer (/data/charting-the-close/) ---------- */
+.ctc-subhead {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 700;
+  margin: 28px 0 6px;
+}
+.ctc-hit { fill: transparent; cursor: crosshair; }
+.ctc-hit.is-on { fill: rgba(28, 25, 23, 0.05); }
+.ctc-hlabel { font-size: 13px; font-weight: 600; fill: var(--ink); }
+.ctc-hval { font-size: 12px; font-weight: 600; fill: var(--ink); font-variant-numeric: tabular-nums; }
+.ctc-endlabel { fill: var(--ink); }
+.ctc-catsub { font-size: 10px; }
+.ctc-band-label { font-size: 10px; letter-spacing: 0.5px; text-transform: uppercase; }
+.ctc-marker { stroke: var(--maroon); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.ctc-pt { stroke: var(--paper); stroke-width: 1; }
+.ctc-book { flex: 1 1 220px; }
+.ctc-book .ctc-slider { flex: none; margin-top: 6px; width: 100%; }
+.ctc-t { display: block; font-size: 11px; color: var(--muted); font-weight: 400; }
+.ctc-heat .ctc-n {
+  font-size: 12px;
+  color: var(--muted);
+  text-align: right;
+  padding: 0 8px;
+  font-variant-numeric: tabular-nums;
+}
+.ctc-heat .heat-cell { cursor: default; }
+.rank-table tr.ctc-group td { border-top: 2px solid var(--nav-border); }
+
+.ctc-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  gap: 8px;
+  margin: 6px 0 10px;
+}
+.ctc-tile {
+  border: 1px solid var(--nav-border);
+  border-top: 3px solid var(--nav-border);
+  padding: 8px 10px;
+  background: rgba(28, 25, 23, 0.02);
+}
+.ctc-tile--pos { border-top-color: #2a78d6; }
+.ctc-tile--neg { border-top-color: #e34948; }
+.ctc-tile__label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+  line-height: 1.3;
+  min-height: 2.6em;
+}
+.ctc-tile__value {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  margin-top: 2px;
+}
+.ctc-tile__sub { font-size: 12px; color: var(--muted); }
