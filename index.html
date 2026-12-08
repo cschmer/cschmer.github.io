@@ -98,9 +98,15 @@
     <section id="research" aria-labelledby="research-h">
       <h2 id="research-h" class="section-label">Research</h2>
       <article class="paper">
+        <h3 class="paper__title">Can AI Read the News? A Reasoning Model Spots the Stocks to Avoid</h3>
+        <p class="paper__meta">Working Paper</p>
+        <p class="paper__abstract">Each morning I give OpenAI&rsquo;s o3 yesterday&rsquo;s Reuters stories on each US stock in the news, one at a time, and ask for the probability that it rises over six horizons to one year. All 565 decision days (August 2024 to October 2026) postdate its training cutoff. The probabilities predict excess returns at every horizon, and the bottom decile does the work: it loses 0.36% more than the average news stock that day (t = 4.7), while the top decile barely beats it. The one-day decile long&ndash;short portfolio has a six-factor alpha of 111% a year before costs (t = 4.0). The bottom decile is mostly earnings misses and share offerings announced after the close; they open lower, then keep falling. The effect survives controls for the opening gap, persists after o3&rsquo;s release, and is concentrated in small, low-priced stocks. o3 is a good judge of which stocks in the news to avoid.</p>
+        <p class="paper__links"><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7801838" target="_blank" rel="noopener">SSRN</a></p>
+      </article>
+      <article class="paper">
         <h3 class="paper__title">Charting the Close: What CNNs Learn from Overnight Returns</h3>
         <p class="paper__meta">Working Paper</p>
-        <p class="paper__abstract">Convolutional networks trained on price-chart images forecast overnight stock returns with striking accuracy: from 2001 to 2025, a rolling out-of-sample decile spread earns 131 basis points a night (six-factor t = 48.5). Most of it is microstructure. Valued at the closing midquote, the spread falls to 41 basis points; close to close, to 3; paying the closing spread, it loses 93. The network&rsquo;s top decile closes at the bid and its bottom decile at the ask: it has learned to read where the last trade printed inside the quote. Retraining on midquote labels raises the bounce-free return, and among the largest stocks an executable spread survives&mdash;7.2 basis points a night (t = 10.4) over 2004&ndash;2025&mdash;until square-root price impact erases it at books of one to four million dollars per leg.</p>
+        <p class="paper__abstract">I train the chart-image convolutional neural network of Jiang et al. (2023) to predict the cross-section of overnight (close-to-open) stock returns. In rolling out-of-sample tests from 2001 to 2025, the model&rsquo;s top-minus-bottom decile portfolio earns 131 basis points per night, with a Fama-French six-factor alpha of the same size (t = 48), and it is positive in every year. I show that this predictability is mostly bid-ask bounce. Top-decile stocks close, on average, 44 bp below the closing midquote; measuring the entry price at the midquote removes 69% of the spread, the midquote-to-midquote return is 3 bp, and a portfolio that pays the closing spread loses 93 bp per night&mdash;in line with a live implementation that lost 98 bp per position. The network has largely learned to read where the closing print sits inside the spread. A smaller component survives: from 2004 to 2025, a value-weighted long-short portfolio of the largest 30% of stocks that buys at the ask and sells at the bid earns a six-factor alpha of 7 bp per night (t = 10.4), with similar magnitudes in 2004&ndash;2015 and 2016&ndash;2025. Retraining the network on midquote labels confirms the split: the large-cap overnight effect survives, while the close-to-close predictability the network can find is confined to small stocks and is never executable after spreads. Short-borrow costs do not affect the large-cap effect, but price impact limits its capacity to a book of tens of millions of dollars at most. The results caution that machine-learning return predictability measured with trade prices can be dominated by microstructure, and that overnight horizons are where this bias is largest.</p>
         <p class="paper__links"><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7755459" target="_blank" rel="noopener">SSRN</a></p>
       </article>
       <article class="paper">
@@ -120,6 +126,22 @@
     <section id="data" aria-labelledby="data-h">
       <h2 id="data-h" class="section-label">Data</h2>
       <p>Public datasets from my research, browsable online and downloadable as CSV.</p>
+
+      <article class="paper">
+        <h3 class="paper__title"><a href="data/ai-read-the-news/">Can AI Read the News? o3&rsquo;s Daily Stock Forecasts, 2024&ndash;2026</a></h3>
+        <p class="paper__meta">Companion data &middot; &ldquo;Can AI Read the News? A Reasoning Model Spots the Stocks to Avoid&rdquo;</p>
+        <p class="paper__abstract">All 94,090 answers o3 gave when I asked, each morning from
+          August 2024 to October 2026, how likely each US stock in yesterday&rsquo;s Reuters news
+          was to rise over 1 day, 1 week, 1 month, 1 quarter, 6 months and 1 year: browse any
+          day&rsquo;s probabilities, deciles and o3&rsquo;s reasoning, or look up a ticker. With
+          the decile and quintile portfolio returns by horizon, the pre-registered tests,
+          six-factor alphas, and why the bottom decile loses. No headlines or stock-level
+          returns are redistributed.</p>
+        <p class="paper__links">
+          <a href="data/ai-read-the-news/">Explore the forecasts</a> &middot;
+          <a href="data/ai-read-the-news/methodology.html">Methodology &amp; downloads</a>
+        </p>
+      </article>
 
       <article class="paper">
         <h3 class="paper__title"><a href="data/charting-the-close/">Charting the Close: Overnight Decile Returns, 2001&ndash;2025</a></h3>

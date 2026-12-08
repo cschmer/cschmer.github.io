@@ -693,3 +693,75 @@ code {
   margin-top: 2px;
 }
 .ctc-tile__sub { font-size: 12px; color: var(--muted); }
+
+/* ---------- Can AI Read the News? explorer ---------- */
+.news-datebar { display: flex; align-items: center; gap: 6px; }
+.news-datebar input[type=date] {
+  font: inherit; font-size: 14px; padding: 4px 6px; border: 1px solid var(--nav-border);
+  border-radius: 4px; background: #fff; color: var(--ink);
+}
+.news-timeline { margin-top: 8px; }
+.news-sel { stroke: var(--ink); stroke-width: 2; }
+.news-tip-hint { font-size: 11px; margin-top: 3px; }
+.news-tight { margin: 4px 0 0; }
+.news-dot { stroke: rgba(28, 25, 23, 0.55); stroke-width: 0.8; cursor: pointer; }
+.news-dot--nm { stroke-dasharray: 1.5 1.5; }
+.news-dot:hover, .news-dot.is-open { stroke: var(--ink); stroke-width: 2; }
+.news-tablebar { align-items: center; margin-top: 14px; }
+.news-filter { margin-top: 0; flex: 1 1 260px; }
+.news-check { font-size: 14px; white-space: nowrap; }
+.news-table { font-size: 14px; }
+.news-table th.news-sort { cursor: pointer; user-select: none; white-space: nowrap; }
+.news-table th.news-sort:hover, .news-table th.is-sorted { color: var(--ink); }
+.news-table th.is-h { text-decoration: underline; text-underline-offset: 3px; }
+.news-table td.news-p { width: 3.4em; font-variant-numeric: tabular-nums; }
+.news-table td.news-p.is-h { font-weight: 700; }
+.news-table tr.news-row { cursor: pointer; }
+.news-table tr.news-row:hover td.tick, .news-table tr.news-row.is-open td.tick { color: var(--maroon); }
+.news-table tr.news-row:focus-visible { outline: 2px solid var(--maroon); outline-offset: -2px; }
+.news-table tr.news-nm td.tick { color: var(--muted); font-style: italic; }
+.news-table tr.news-row.is-open td { border-bottom-color: transparent; }
+.news-dec {
+  display: inline-block; min-width: 2.1em; padding: 1px 5px; border-radius: 3px;
+  text-align: center; font-variant-numeric: tabular-nums;
+}
+.news-detail > td { background: #fff; padding: 0 !important; }
+.news-detail__body { padding: 12px 14px 10px; border-left: 3px solid var(--maroon); }
+.news-reason { margin: 0 0 10px; font-size: 16px; line-height: 1.55; }
+.news-detail__meta { display: flex; flex-wrap: wrap; gap: 10px 32px; font-size: 13px; }
+.news-minis { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 3px; }
+.news-mini { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.news-stories { list-style: none; padding: 0; margin: 3px 0 0; }
+.news-stories li { margin: 1px 0; }
+.news-stories code { font-size: 12px; }
+.news-detail__foot { font-size: 13px; margin: 10px 0 0; }
+.news-stock-head { margin-top: 14px; line-height: 1.6; }
+.news-stock-table { max-height: 440px; overflow-y: auto; }
+.news-stock-table thead th { position: sticky; top: 0; background: var(--paper); z-index: 1; }
+.rank-table tr.news-hl td { background: rgba(107, 30, 30, 0.06); }
+.news-reasons td { min-width: 120px; }
+.news-bar {
+  display: inline-block; vertical-align: middle; width: calc(100% - 3.2em); max-width: 120px;
+  height: 9px; background: rgba(28, 25, 23, 0.06); border-radius: 2px; overflow: hidden;
+}
+.news-bar span { display: block; height: 100%; border-radius: 0 2px 2px 0; }
+.news-barv { display: inline-block; width: 2.8em; text-align: right; font-size: 13px; font-variant-numeric: tabular-nums; }
+.news-fm { margin-top: 18px; }
+@media (max-width: 560px) {
+  .news-detail__meta { flex-direction: column; }
+  .news-table { font-size: 13px; }
+}
+.news-prompt {
+  font-size: 12.5px; line-height: 1.5; background: #fff; border: 1px solid var(--nav-border);
+  border-left: 3px solid var(--maroon); padding: 12px 14px; overflow-x: auto; white-space: pre-wrap;
+}
+.news-band { fill: rgba(28, 25, 23, 0.025); }
+.news-more { text-align: center; margin: 10px 0 0; }
+.news-more__btn {
+  font: inherit; font-size: 14px; padding: 6px 16px; border: 1px solid var(--ink); border-radius: 4px;
+  background: transparent; color: var(--ink); cursor: pointer;
+}
+.news-more__btn:hover { background: var(--ink); color: var(--paper); }
+.ts-keyline { font-size: 13px; margin: 10px 0 0; color: var(--muted); }
+.news-fa { font-size: 14px; }
+.ts-svg text.news-nocaps { text-transform: none; letter-spacing: 0.2px; }

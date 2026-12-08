@@ -26,6 +26,9 @@ python3 -m http.server 8000
   - `data/charting-the-close/` — Charting the Close explorer (static JSON in
     `manifest.json`, `series.json`, `fixed.json`, `tables.json`, generated; do
     not edit by hand)
+  - `data/ai-read-the-news/` — Can AI Read the News? explorer (static JSON in
+    `manifest.json`, `days.json`, `tables.json`, `tickers.json`, `d/` per day,
+    `t/` per ticker letter, `c/` calendar books; generated, do not edit by hand)
 - `meme_stocks_website_lists/` — original 24 CSVs + README (served as downloads)
 - `trend_slope_strength_data/` — Trend Slope and Strength CSVs + README (served
   as downloads; regenerated upstream by the LinSlope research repo's
@@ -33,6 +36,9 @@ python3 -m http.server 8000
 - `charting_the_close_data/` — Charting the Close CSVs, README, and a zip of all
   of them (served as downloads; regenerated upstream by the paper repo's
   `scripts/gen_website_data.py`, never edited here)
+- `ai_read_the_news_data/` — Can AI Read the News? CSVs, README, the o3 answers
+  as `o3_forecasts.csv.zip`, and a zip of everything (served as downloads;
+  never edited here)
 - `scripts/build_meme_stock_data.py` — regenerates `data/meme-stocks/` JSON
   from the CSVs (`python3 scripts/build_meme_stock_data.py`)
 - `scripts/build_ts_data.py` — regenerates `data/trend-slope-strength/` JSON
@@ -41,6 +47,9 @@ python3 -m http.server 8000
 - `scripts/build_ctc_data.py` — regenerates `data/charting-the-close/` JSON
   from the CSVs (`python3 scripts/build_ctc_data.py`); asserts the README's
   reproduction checks and that decile means reconcile with the long–short series
+- `scripts/build_news_data.py` — regenerates `data/ai-read-the-news/` JSON
+  from `ai_read_the_news_data/` (`python3 scripts/build_news_data.py`); checks
+  the paper's headline numbers and that every story ID resolves
 - `robots.txt`, `sitemap.xml` — SEO basics
 
 ## Editing content

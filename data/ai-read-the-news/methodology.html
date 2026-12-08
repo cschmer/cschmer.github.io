@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Methodology &amp; Downloads — Can AI Read the News? — Chad Schmerling</title>
+  <meta name="description" content="How the Can AI Read the News? data are built: the Reuters daily digest, the exact question asked of OpenAI's o3, the look-ahead safeguards, the pre-registered tests, portfolio conventions, and CSV downloads of every o3 answer.">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <meta name="theme-color" content="#6b1e1e">
+  <link rel="canonical" href="https://cschmer.github.io/data/ai-read-the-news/methodology.html">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<a class="skip-link" href="#top">Skip to content</a>
+  <nav class="site-nav" aria-label="Primary">
+    <div class="site-nav__inner">
+      <a class="site-nav__brand" href="../../">Chad Schmerling</a>
+      <ul class="site-nav__links">
+        <li><a href="../../">Home</a></li>
+        <li><a href="../">Data</a></li>
+        <li><a href="./">Explorer</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="top">
+    <section aria-labelledby="method-h">
+      <h2 id="method-h" class="section-label">Data &middot; Methodology</h2>
+      <h1 class="data-title">Can AI Read the News? How the data are built</h1>
+      <p>Every answer and portfolio statistic from
+        <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7801838" target="_blank" rel="noopener">&ldquo;Can
+        AI Read the News? A Reasoning Model Spots the Stocks to Avoid&rdquo;</a> (Chad Schmerling,
+        Chicago Booth). Each trading morning I give OpenAI&rsquo;s o3 the previous day&rsquo;s
+        Reuters stories on one US stock at a time and ask for the probability that the stock rises
+        over six holding periods. The probabilities predict excess returns at every horizon, and
+        most of the predictive power is in the bottom decile: stocks o3 rates least likely to rise
+        lose 0.36% more than the average news stock on the day (t = 4.7). Every file here comes
+        from the paper&rsquo;s own code; nothing is edited by hand.</p>
+    </section>
+
+    <section aria-labelledby="protocol-h">
+      <h2 id="protocol-h" class="section-label">Protocol</h2>
+      <div class="table-scroll">
+        <table class="rank-table">
+          <thead><tr><th>Parameter</th><th>Value</th></tr></thead>
+          <tbody>
+            <tr><td class="tick">Model</td><td>OpenAI o3, pinned snapshot <code>o3-2025-04-16</code>, reasoning effort high, no tools or web search, strict structured output</td></tr>
+            <tr><td class="tick">Look-ahead</td><td>Training cutoff 1 June 2024; first decision day 1 August 2024. One code path rejects alias model IDs, decision dates before the earliest usable date, any prompt containing a later date, and any response that used tools or came from another model version</td></tr>
+            <tr><td class="tick">Sample</td><td>565 trading days, 1 August 2024 to 30 October 2026; 94,090 answers on 6,199 tickers, about 145 CRSP-matched stocks a day</td></tr>
+            <tr><td class="tick">News</td><td>Reuters wire (RTRS, English), first version of each story only. Refinitiv archive to May 2026, LSEG Workspace from June 2026. Window: previous trading day 00:00 to day t 00:00 ET</td></tr>
+            <tr><td class="tick">Daily digest</td><td>Up to 300 stories, US-tagged business topics first, each cut to 1,200 characters. The stocks asked about are the US-listed companies Reuters tags in the digest</td></tr>
+            <tr><td class="tick">Question</td><td>One call per stock with only the stories that tag it: the probability, 0&ndash;100, that it rises over 1 day (open to close), 1 week, 1 month, 1 quarter, 6 months and 1 year (1, 5, 21, 63, 126, 252 trading days), bought at the open of t, plus a short reason</td></tr>
+            <tr><td class="tick">Returns</td><td>CRSP, through 30 October 2026. Tickers matched to US common stocks by the ticker valid on day t (87&ndash;89% match). Excess returns are against the equal-weighted return of CRSP common stocks priced at $5 or more</td></tr>
+            <tr><td class="tick">Groups</td><td>Deciles and quintiles of P(up) within each day among CRSP-matched stocks; ties at a boundary split pro rata. <strong>U</strong> = every stock o3 rated that day, equal weight</td></tr>
+            <tr><td class="tick">Main tests</td><td>Fixed before I merged any answer with returns: mean daily Spearman IC &gt; 0 and top-minus-bottom quintile return &gt; 0, at each horizon, Newey&ndash;West with h lags, Holm-adjusted. Everything else is exploratory</td></tr>
+            <tr><td class="tick">Factor model</td><td>Fama&ndash;French five factors plus momentum, through 30 September 2026; optionally the news universe (U minus all stocks) as a seventh factor. Newey&ndash;West, 5 lags</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="prompt-h">
+      <h2 id="prompt-h" class="section-label">The question</h2>
+      <p>This text is the only input to each call. It goes through the Responses API with no
+        system message. Fields in braces are filled per call. Each article appears as an ID,
+        its first-version time and headline, then its body.</p>
+      <pre class="news-prompt">Today is {decision_date} ({weekday}). It is 9:00 AM US Eastern time, before the US stock market opens.
+
+Below are the Reuters news articles published from {window_start_date} 00:00 through midnight last night, US Eastern time, that mention the US-listed stock {ticker}. Each article has an ID in square brackets.
+
+Think carefully about this stock and its news. For each holding period below, give the probability, as a whole number from 0 to 100, that {ticker} goes up over that period if bought at today&rsquo;s open. Also give a short reason.
+
+Holding periods:
+- 1d: 1 trading day (today&rsquo;s open to today&rsquo;s close)
+- 1w: 1 week (5 trading days)
+- 1m: 1 month (21 trading days)
+- 1q: 1 quarter (63 trading days)
+- 6m: 6 months (126 trading days)
+- 1y: 1 year (252 trading days)
+
+Answer only with JSON that matches the required schema.
+
+NEWS ON {ticker}:
+{articles}</pre>
+      <p class="data-finenote sans muted">The schema requires six whole-number probabilities
+        (<code>prob_up.1d</code> &hellip; <code>prob_up.1y</code>) and a string <code>reason</code>.
+        I first tried asking for a full ranking of the day&rsquo;s stocks in one call. In a
+        five-day pilot o3 returned the alphabetical input order unchanged, so I ask about one
+        stock at a time.</p>
+    </section>
+
+    <section aria-labelledby="conv-h">
+      <h2 id="conv-h" class="section-label">Conventions</h2>
+      <ul>
+        <li><strong>Units.</strong> Files hold simple decimal returns (0.01 = 1%). Probabilities
+          are o3&rsquo;s whole numbers, 0&ndash;100.</li>
+        <li><strong>Holding returns.</strong> A stock bought at the open of t and held h days earns
+          close<sub>t</sub>/open<sub>t</sub> times the compounded total returns of the next h&minus;1
+          days, minus one. After a stock&rsquo;s last CRSP observation the position is held in
+          cash.</li>
+        <li><strong>Calendar-time books</strong> hold equal capital in every daily cohort still
+          within its holding period, so their daily returns do not overlap. Returns run to
+          30 October 2026; cohorts still open then count only the days observed. Before trading
+          costs.</li>
+        <li><strong>Event-time means</strong> average each cohort&rsquo;s whole-period return over
+          decision days whose holding period ends by 30 October 2026 (565 days at one day, 314 at
+          one year). Long horizons overlap heavily, so their t-statistics overstate the
+          evidence.</li>
+        <li><strong>Size.</strong> o3&rsquo;s probabilities rise with market cap (correlation 0.13 at
+          one day, 0.45 at one year). The size-neutral variant sorts within terciles of market cap
+          at t&minus;1.</li>
+        <li><strong>Unmatched tickers</strong> (about 12% of answers) have no decile and are left out
+          of every portfolio. The explorer still shows them, marked.</li>
+        <li><strong>Two windows.</strong> Before 16 April 2025 o3 existed but was not public
+          (pre-release, 177 days). From 16 April 2025 on, anyone could have asked it the same
+          question (live, 388 days).</li>
+        <li><strong>LSEG summer.</strong> The one-day signal is absent from June to mid-September
+          2026, the first months built from LSEG rather than the Refinitiv archive (one-day IC
+          &minus;0.002 over 76 days). It returns from 18 September on the same feed.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="licensed-h">
+      <h2 id="licensed-h" class="section-label">What is not here</h2>
+      <p>Reuters headlines and story text, and stock-level prices and returns from CRSP, are
+        licensed and not redistributed. Each answer comes with the Reuters story IDs it was
+        based on and the time of each story&rsquo;s first version, so anyone with Reuters access
+        can rebuild the input. All returns on this site are portfolio aggregates, as reported in
+        the paper. o3&rsquo;s reasons can paraphrase the news.</p>
+    </section>
+
+    <section aria-labelledby="downloads-h" id="downloads">
+      <h2 id="downloads-h" class="section-label">Downloads</h2>
+      <p>The CSVs exactly as produced by the pipeline, or
+        <a href="../../ai_read_the_news_data/ai_read_the_news_data.zip" download>everything in one
+        zip</a>. Column definitions for every file are in the
+        <a href="../../ai_read_the_news_data/README.md" download>data README</a>. The full set of o3
+        answers is a 57 MB CSV, served zipped.</p>
+      <div class="table-scroll">
+        <table class="rank-table" id="dl-table">
+          <thead><tr><th>Group</th><th>File</th><th>Description</th><th class="num">Size</th></tr></thead>
+          <tbody><tr><td colspan="4" class="muted">Loading&hellip;</td></tr></tbody>
+        </table>
+      </div>
+      <p class="muted sans data-finenote">Two of o3&rsquo;s reasons in <code>o3_forecasts.csv</code>
+        contain an apostrophe garbled into a NUL byte followed by &ldquo;27&rdquo;. Some CSV readers
+        reject NUL bytes, so replace them before parsing. The explorer&rsquo;s JSON is derived from
+        these files by <code>scripts/build_news_data.py</code> in the site repo. That script also
+        checks the paper&rsquo;s headline numbers against the CSVs.</p>
+    </section>
+
+    <section aria-labelledby="cite-h">
+      <h2 id="cite-h" class="section-label">Citation</h2>
+      <p>Schmerling, Chad. &ldquo;Can AI Read the News? A Reasoning Model Spots the Stocks to
+        Avoid.&rdquo; Working paper, University of Chicago Booth School of Business, 2026.
+        <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7801838" target="_blank" rel="noopener">SSRN</a>.</p>
+      <p class="muted">These data are provided for research and educational purposes only.
+        Research output, not investment advice. Nothing here is a recommendation to buy or sell
+        any security.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <span>&copy; 2026 Chad Schmerling</span>
+      <span class="muted">Research output, not investment advice. Nothing here is a
+        recommendation to buy or sell any security.</span>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    fetch('manifest.json').then(function (r) { return r.json(); }).then(function (m) {
+      var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+      var size = function (b) { return b >= 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB'; };
+      var last = null;
+      document.querySelector('#dl-table tbody').innerHTML =
+        m.files.map(function (f) {
+          var group = f.group === last ? '' : esc(f.group);
+          last = f.group;
+          return '<tr><td class="tick">' + group + '</td>' +
+            '<td><a href="../../ai_read_the_news_data/' + esc(f.name) + '" download>' + esc(f.name) + '</a></td>' +
+            '<td>' + esc(f.desc) + '</td><td class="num nowrap">' + size(f.bytes) + '</td></tr>';
+        }).join('');
+    });
+  })();
+  </script>
+</body>
+</html>

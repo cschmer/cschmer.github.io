@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Can AI Read the News? (2024–2026) — Chad Schmerling</title>
+  <meta name="description" content="Every answer OpenAI's o3 gave when asked, each morning from August 2024 to October 2026, how likely each US stock in yesterday's Reuters news was to rise over six horizons: probabilities, deciles and reasons by day and by stock, with portfolio returns, tests and factor alphas.">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <meta name="theme-color" content="#6b1e1e">
+  <link rel="canonical" href="https://cschmer.github.io/data/ai-read-the-news/">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<a class="skip-link" href="#top">Skip to content</a>
+  <nav class="site-nav" aria-label="Primary">
+    <div class="site-nav__inner">
+      <a class="site-nav__brand" href="../../">Chad Schmerling</a>
+      <ul class="site-nav__links">
+        <li><a href="../../">Home</a></li>
+        <li><a href="../">Data</a></li>
+        <li><a href="methodology.html">Methodology &amp; Downloads</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="top">
+    <section aria-labelledby="explorer-h">
+      <h2 id="explorer-h" class="section-label">Data &middot; Can AI Read the News?</h2>
+      <h1 class="data-title">What o3 said about every stock in yesterday&rsquo;s news</h1>
+      <p class="data-intro">Companion data to <em>Can AI Read the News? A Reasoning Model Spots
+        the Stocks to Avoid</em>. Each trading morning from 1 August 2024 to 30 October 2026, I gave
+        OpenAI&rsquo;s o3 (snapshot <code>o3-2025-04-16</code>, training cutoff June 2024) the
+        previous day&rsquo;s Reuters stories about one US stock at a time and asked for the
+        probability, 0 to 100, that the stock rises over six holding periods bought at that
+        day&rsquo;s open: 1 day, 1 week, 1 month, 1 quarter, 6 months and 1 year, with a short
+        reason. Below are all <strong>94,090</strong> answers over <strong>565</strong> decision
+        days, and the portfolios I built from them. The stocks o3 rated least likely to rise lost
+        <strong>0.36%</strong> more than the average news stock that day (t = 4.7).
+        See <a href="methodology.html">protocol and CSV downloads</a>.</p>
+    </section>
+
+    <section aria-labelledby="day-h" id="day">
+      <h2 id="day-h" class="section-label">A day in the news</h2>
+      <p>Pick a decision day and a horizon. Each row is one stock o3 was asked about, with its six
+        probabilities; click a row for o3&rsquo;s reasoning and the Reuters stories it read. The
+        timeline shows how that day&rsquo;s ranking turned out at the chosen horizon: the
+        top-minus-bottom quintile excess return, realized over the holding period. Click it to
+        jump to a day.</p>
+      <div class="data-controls sans" role="group" aria-label="Decision day and horizon">
+        <fieldset class="ctl ctl--seg">
+          <legend class="ctl__label">Decision day</legend>
+          <div class="news-datebar">
+            <button type="button" class="nav-btn" id="day-prev" aria-label="Previous decision day">&larr;</button>
+            <input type="date" id="day-date" aria-label="Decision day">
+            <button type="button" class="nav-btn" id="day-next" aria-label="Next decision day">&rarr;</button>
+          </div>
+        </fieldset>
+        <fieldset class="ctl ctl--seg">
+          <legend class="ctl__label">Horizon</legend>
+          <div class="ts-checks" id="h-radios"></div>
+        </fieldset>
+      </div>
+      <div id="timeline" class="ts-chart news-timeline"><p class="muted">Loading&hellip;</p></div>
+      <div id="day-tiles" class="ctc-tiles sans"></div>
+      <h3 class="ctc-subhead" id="strip-h">The day&rsquo;s ranking</h3>
+      <p class="data-finenote sans muted news-tight">Each dot is a stock, placed by o3&rsquo;s probability of a rise
+        at the selected horizon and grouped by its decile that day. Hover for the ticker; click to
+        open its row below.</p>
+      <div id="strip" class="ts-chart"></div>
+      <div class="data-controls sans news-tablebar" role="group" aria-label="Filter the day's stocks">
+        <div class="search-wrap news-filter">
+          <input type="search" id="day-filter" placeholder="Filter by ticker or word in the reason" aria-label="Filter stocks" autocomplete="off">
+        </div>
+        <label class="news-check"><input type="checkbox" id="day-unmatched" checked> Include stocks not in CRSP</label>
+        <span id="day-count" class="muted"></span>
+      </div>
+      <div id="day-table" class="table-scroll"><p class="muted">Loading&hellip;</p></div>
+      <p class="data-finenote sans muted">Probabilities are o3&rsquo;s answers, 0&ndash;100; cells are
+        shaded blue above 50 and red below. Decile is the rank of the probability within the day
+        among CRSP-matched stocks (1 = least likely to rise). Stocks whose Reuters ticker did not match
+        a CRSP common stock have no decile and are left out of every portfolio. Stock-level returns
+        are not published (they come from licensed CRSP data); the day&rsquo;s outcomes are shown at
+        the portfolio level above.</p>
+    </section>
+
+    <section aria-labelledby="stock-h" id="stock">
+      <h2 id="stock-h" class="section-label">Look up a stock</h2>
+      <p>Every day o3 was asked about one ticker, and what it answered. Click a day in the table to
+        open it in the day view.</p>
+      <div class="search-wrap">
+        <input type="search" id="stock-q" list="ticker-list" placeholder="Ticker, e.g. NVDA, TSLA, INTC" aria-label="Ticker" autocomplete="off" spellcheck="false">
+        <datalist id="ticker-list"></datalist>
+      </div>
+      <div class="data-controls sans ts-legend" role="group" aria-label="Horizons shown">
+        <fieldset class="ctl ctl--seg">
+          <legend class="ctl__label">Horizons shown</legend>
+          <div class="ts-checks" id="stock-hz"></div>
+        </fieldset>
+      </div>
+      <div id="stock-view"><p class="muted sans">Type a ticker. The most-covered names are
+        <span id="stock-top"></span>.</p></div>
+    </section>
+
+    <section aria-labelledby="tests-h">
+      <h2 id="tests-h" class="section-label">The main tests</h2>
+      <p>I wrote these down before merging any answer with returns. For each horizon: the daily
+        rank correlation (IC) between o3&rsquo;s probability and the subsequent excess return,
+        averaged over days, and the top-minus-bottom quintile excess return. Both reject at every
+        horizon after a Holm correction. Removing market cap from both variables (exploratory)
+        shrinks the IC, most at long horizons, where o3&rsquo;s probabilities lean toward large
+        firms.</p>
+      <p class="sans ts-keyline"><span class="ts-sw" style="background:#2a78d6"></span>Mean daily IC
+        &nbsp; <span class="ts-sw" style="background:#8a837d"></span>IC with size removed (exploratory)</p>
+      <div id="ic-chart" class="ts-chart"><p class="muted">Loading&hellip;</p></div>
+      <div id="tests-wrap" class="table-scroll"></div>
+    </section>
+
+    <section aria-labelledby="dec-h">
+      <h2 id="dec-h" class="section-label">The bottom group does the work</h2>
+      <p>Each day the rated stocks are sorted into groups by o3&rsquo;s probability and bought at
+        the open. Bars are the mean excess return over the whole holding period, against all CRSP
+        stocks priced at $5 or more. With deciles, the largest step at every horizon is the one
+        from D1 to D2: o3&rsquo;s skill is in telling which stocks to avoid.</p>
+      <div class="data-controls sans" role="group" aria-label="Group returns">
+        <fieldset class="ctl ctl--seg">
+          <legend class="ctl__label">Horizon</legend>
+          <div class="ts-checks" id="ev-h"></div>
+        </fieldset>
+        <fieldset class="ctl ctl--seg">
+          <legend class="ctl__label">Groups</legend>
+          <div class="ts-checks">
+            <label><input type="radio" name="ev-sort" value="decile" checked> Deciles</label>
+            <label><input type="radio" name="ev-sort" value="quintile"> Quintiles</label>
+          </div>
+        </fieldset>
+        <fieldset class="ctl ctl--seg">
+          <legend class="ctl__label">Sort</legend>
+          <div class="ts-checks">
+            <label><input type="radio" name="ev-var" value="raw" checked> All stocks</label>
+            <label><input type="radio" name="ev-var" value="size_neutral"> Within size terciles</label>
+          </div>
+        </fieldset>
+      </div>
+      <div id="ev-chart" class="ts-chart"><p class="muted">Loading&hellip;</p></div>
+      <div id="ev-spreads" class="table-scroll"></div>
+    </section>
+
+    <section aria-labelledby="cal-h">
+      <h2 id="cal-h" class="section-label">Calendar-time portfolios</h2>
+      <p>Books that hold equal capital in every daily cohort still within its holding period, so
+        returns do not overlap; compounded, before trading costs, log scale. The long&ndash;short
+        book is top minus bottom group. The long-only books compare o3&rsquo;s top and bottom
+        groups with <strong>U</strong>, every stock o3 rated that day, and with all stocks.</p>
+      <div class="data-controls sans" role="group" aria-label="Calendar-time books">
+        <fieldset class="ctl ctl--seg">
+          <legend class="ctl__label">Horizon</legend>
+          <div class="ts-checks" id="cal-h-radios"></div>
+        </fieldset>
+        <fieldset class="ctl ctl--seg">
+          <legend class="ctl__label">Groups</legend>
+          <div class="ts-checks">
+            <label><input type="radio" name="cal-sort" value="decile" checked> Deciles</label>
+            <label><input type="radio" name="cal-sort" value="quintile"> Quintiles</label>
+          </div>
+        </fieldset>
+        <fieldset class="ctl ctl--seg">
+          <legend class="ctl__label">Sort</legend>
+          <div class="ts-checks">
+            <label><input type="radio" name="cal-var" value="raw" checked> All stocks</label>
+            <label><input type="radio" name="cal-var" value="size_neutral"> Within size terciles</label>
+          </div>
+        </fieldset>
+      </div>
+      <h3 class="ctc-subhead">Long&ndash;short and excess books</h3>
+      <div class="data-controls sans ts-legend" role="group" aria-label="Excess books shown">
+        <div class="ts-checks" id="cal-ls"></div>
+      </div>
+      <div id="cal-ls-chart" class="ts-chart"><p class="muted">Loading&hellip;</p></div>
+      <h3 class="ctc-subhead">Long-only books</h3>
+      <div id="cal-lo-chart" class="ts-chart"><p class="muted">Loading&hellip;</p></div>
+      <div id="cal-table" class="table-scroll"></div>
+      <h3 class="ctc-subhead">Six-factor alphas</h3>
+      <p>Daily book returns regressed on the Fama&ndash;French five factors and momentum, then with
+        the news universe (U minus all stocks, NEWS) added as a seventh factor. Factor data end
+        30 September 2026.</p>
+      <div id="fa-table" class="table-scroll"></div>
+    </section>
+
+    <section aria-labelledby="ic-time-h">
+      <h2 id="ic-time-h" class="section-label">Over time</h2>
+      <p>The daily IC at the chosen horizon, smoothed over a trailing window of decision days. The
+        dashed line marks o3&rsquo;s public release on 16 April 2025, after which anyone could have
+        asked it the same question; the shaded span is June&ndash;September 2026, the first months
+        built from the LSEG feed, when the one-day signal was absent.</p>
+      <div class="data-controls sans" role="group" aria-label="IC over time">
+        <fieldset class="ctl ctl--seg">
+          <legend class="ctl__label">Horizon</legend>
+          <div class="ts-checks" id="roll-h"></div>
+        </fieldset>
+        <fieldset class="ctl ctl--seg">
+          <legend class="ctl__label">Window</legend>
+          <div class="ts-checks">
+            <label><input type="radio" name="roll-w" value="21"> 21 days</label>
+            <label><input type="radio" name="roll-w" value="63" checked> 63 days</label>
+            <label><input type="radio" name="roll-w" value="126"> 126 days</label>
+          </div>
+        </fieldset>
+      </div>
+      <div id="roll-chart" class="ts-chart"><p class="muted">Loading&hellip;</p></div>
+      <p id="roll-note" class="data-finenote sans"></p>
+    </section>
+
+    <section aria-labelledby="why-h">
+      <h2 id="why-h" class="section-label">Why the bottom decile works</h2>
+      <p>Deciles of the one-day probability. o3&rsquo;s bottom decile is company-specific bad
+        news, much of it released after the previous close: earnings misses, guidance cuts and
+        share offerings. These stocks open lower, but not low enough, and lose more during the
+        session; then nothing more.</p>
+      <h3 class="ctc-subhead">When the loss happens</h3>
+      <p class="sans ts-keyline"><span class="ts-sw" style="background:#eb6834"></span>Bottom decile (D1) minus U
+        &nbsp; <span class="ts-sw" style="background:#2a78d6"></span>Top decile (D10) minus U</p>
+      <div id="why-path" class="ts-chart"><p class="muted">Loading&hellip;</p></div>
+      <p class="data-finenote sans muted">Mean return of each leg in excess of U, the equal-weighted
+        average of every stock o3 rated that day. The decision day is the trade o3 was asked about:
+        open to close.</p>
+      <h3 class="ctc-subhead">What the news said</h3>
+      <div id="why-reasons" class="table-scroll"></div>
+      <p class="data-finenote sans muted">Categories from keywords in o3&rsquo;s reasons and the
+        headlines; shares sum to one within each group.</p>
+      <h3 class="ctc-subhead">Who is in the bottom decile</h3>
+      <div id="why-profile" class="table-scroll"></div>
+      <h3 class="ctc-subhead">Where it lives</h3>
+      <div id="why-splits" class="table-scroll"></div>
+      <details class="feature-details">
+        <summary>Deciles re-formed among larger, higher-priced stocks; Fama&ndash;MacBeth controls</summary>
+        <div id="why-more" class="table-scroll"></div>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <span>&copy; 2026 Chad Schmerling</span>
+      <span class="muted">Research output, not investment advice. Nothing here is a
+        recommendation to buy or sell any security.</span>
+    </div>
+  </footer>
+
+  <script src="app.js?v=1"></script>
+</body>
+</html>
